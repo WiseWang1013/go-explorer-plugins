@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://gitee.com/WiseWang1013/go-explorer-plugins/raw/master/schema/plugin.schema.json",
+  "$id": "https://gitee.com/WiseWang1013/go-explorer-plugins/raw/main/schema/plugin.schema.json",
   "title": "Go Explorer Plugin Manifest",
   "description": "Go Explorer 插件清单（plugin.json）规范。插件必须按此框架编写，商店与浏览器会校验必填字段。",
   "type": "object",

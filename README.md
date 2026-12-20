@@ -44,7 +44,7 @@ git add -A && git commit -m "plugin: my-plugin v1.0.0" && git push origin main &
 
 | 下载源 | 基础地址 |
 |---|---|
-| Gitee（推荐，国内直连） | `https://gitee.com/WiseWang1013/go-explorer-plugins/raw/master` |
-| GitHub | `https://raw.githubusercontent.com/WiseWang1013/go-explorer-plugins/main` |
+| Gitee（推荐，国内直连） | `https://gitee.com/WiseWang1013/go-explorer-plugins/raw/main` |
+| GitHub | `https://cdn.jsdelivr.net/gh/WiseWang1013/go-explorer-plugins@main`（CDN 镜像，国内可直连；原始地址 `https://raw.githubusercontent.com/WiseWang1013/go-explorer-plugins/main`） |
 
 两个仓库内容保持同步；`registry.json` 里的 `file` 均为相对仓库根目录的路径。

@@ -30,8 +30,8 @@ go-explorer-plugins/
 
 | 下载源 | 清单地址（registry.json 所在目录） |
 |---|---|
-| Gitee | `https://gitee.com/WiseWang1013/go-explorer-plugins/raw/master` |
-| GitHub | `https://raw.githubusercontent.com/WiseWang1013/go-explorer-plugins/main`（备用：`https://github.com/WiseWang1013/go-explorer-plugins/raw/main`） |
+| Gitee | `https://gitee.com/WiseWang1013/go-explorer-plugins/raw/main` |
+| GitHub | `https://cdn.jsdelivr.net/gh/WiseWang1013/go-explorer-plugins@main`（首选，国内可直连；备用：`https://raw.githubusercontent.com/WiseWang1013/go-explorer-plugins/main`、`https://github.com/WiseWang1013/go-explorer-plugins/raw/main`） |
 
 `registry.json` 中 `file` 相对于仓库根目录，例如 `dist/copy-link-md-1.0.0.zip`。
 
