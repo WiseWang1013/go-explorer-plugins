@@ -1,0 +1,36 @@
+{
+  "id": "page-dark",
+  "name": "网页深色模式",
+  "nameEn": "Page dark mode",
+  "version": "1.0.0",
+  "description": "一键把任意网页反色成深色护眼风格，可调强度并保持图片、视频原色；设置实时生效。",
+  "descriptionEn": "Turns any web page into a dark, easy-on-the-eyes theme with adjustable strength; images and videos keep their original colors.",
+  "author": "Go Explorer",
+  "tags": ["外观", "深色", "护眼"],
+  "minAppVersion": "1.0.0",
+  "main": "main.js",
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z\"/></svg>",
+  "permissions": ["toolbar", "page-style", "notifications", "settings"],
+  "settings": [
+    {
+      "key": "intensity",
+      "label": "深色强度（0.6 – 1）",
+      "labelEn": "Darkness (0.6 – 1)",
+      "type": "number",
+      "default": 0.9,
+      "min": 0.6,
+      "max": 1,
+      "hint": "数值越大越接近纯黑，推荐 0.9",
+      "hintEn": "Higher is darker; 0.9 is recommended"
+    },
+    {
+      "key": "protectMedia",
+      "label": "保持图片 / 视频原色",
+      "labelEn": "Keep images / videos original colors",
+      "type": "boolean",
+      "default": true,
+      "hint": "把图片、视频再反色一次，避免照片变成负片",
+      "hintEn": "Inverts media back so photos do not look like negatives"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "template",
+  "name": "插件模板",
+  "nameEn": "Plugin template",
+  "version": "1.0.0",
+  "description": "新建插件时复制这个目录：改 plugin.json 的 id / 名称 / 版本，在 main.js 里调用 api 即可。",
+  "descriptionEn": "Copy this folder to start a new plugin: edit id / name / version in plugin.json, then use the api in main.js.",
+  "author": "your-name",
+  "tags": ["template"],
+  "minAppVersion": "1.0.0",
+  "main": "main.js",
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 3h4v3a2 2 0 104 0V3h2a2 2 0 012 2v4h-3a2 2 0 100 4h3v4a2 2 0 01-2 2h-4v-3a2 2 0 10-4 0v3H5a2 2 0 01-2-2v-4h3a2 2 0 100-4H3V5a2 2 0 012-2h4z\"/></svg>",
+  "permissions": ["toolbar", "notifications", "settings"],
+  "settings": [
+    {
+      "key": "greeting",
+      "label": "问候语",
+      "labelEn": "Greeting",
+      "type": "text",
+      "default": "Hello from template",
+      "hint": "示例文本设置，显示在插件设置里",
+      "hintEn": "Sample text setting shown in plugin settings"
+    }
+  ]
+}

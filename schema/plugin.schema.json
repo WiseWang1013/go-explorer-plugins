@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://gitee.com/WiseWang1013/go-explorer-plugins/raw/master/schema/plugin.schema.json",
+  "title": "Go Explorer Plugin Manifest",
+  "description": "Go Explorer 插件清单（plugin.json）规范。插件必须按此框架编写，商店与浏览器会校验必填字段。",
+  "type": "object",
+  "required": ["id", "name", "version", "main"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,47}$",
+      "description": "插件唯一 ID：小写字母/数字/.-_，必须与插件目录名一致；注册表中唯一。"
+    },
+    "name": { "type": "string", "maxLength": 60, "description": "插件显示名称（中文）" },
+    "nameEn": { "type": "string", "maxLength": 60, "description": "插件英文名称（可选）" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "语义化版本 x.y.z" },
+    "description": { "type": "string", "maxLength": 240 },
+    "descriptionEn": { "type": "string", "maxLength": 240 },
+    "author": { "type": "string", "maxLength": 60 },
+    "homepage": { "type": "string", "maxLength": 200 },
+    "tags": { "type": "array", "maxItems": 8, "items": { "type": "string", "maxLength": 20 } },
+    "minAppVersion": { "type": "string", "description": "所需最低浏览器版本，例如 1.0.0" },
+    "main": { "type": "string", "default": "main.js", "description": "入口脚本（相对插件根目录）" },
+    "icon": { "type": "string", "maxLength": 4000, "description": "内联 SVG 图标（<svg viewBox=\"0 0 24 24\">…，建议描边风格、currentColor）" },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["toolbar", "tabs", "clipboard", "page-style", "notifications", "settings"] },
+      "description": "声明用到的能力，便于用户判断（当前为声明式权限，不授予额外系统权限）"
+    },
+    "settings": {
+      "type": "array",
+      "maxItems": 30,
+      "description": "插件设置项：浏览器设置 → 插件 → 已安装插件里自动生成表单",
+      "items": {
+        "type": "object",
+        "required": ["key", "type"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-zA-Z0-9_.-]{1,40}$" },
+          "label": { "type": "string", "maxLength": 60 },
+          "labelEn": { "type": "string", "maxLength": 60 },
+          "type": { "enum": ["text", "textarea", "number", "boolean", "select"] },
+          "default": {},
+          "hint": { "type": "string", "maxLength": 160 },
+          "hintEn": { "type": "string", "maxLength": 160 },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "options": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "oneOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "required": ["value"],
+                  "properties": {
+                    "value": { "type": "string" },
+                    "label": { "type": "string" },
+                    "labelEn": { "type": "string" }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
