@@ -1,0 +1,14 @@
+{
+  "id": "view-svg",
+  "name": "SVG 矢量图查看器",
+  "nameEn": "SVG viewer",
+  "version": "1.0.0",
+  "description": "打开本地 SVG 矢量图：棋盘格透明背景预览，支持适应窗口、100%、放大缩小，并可切换查看 SVG 源码。",
+  "descriptionEn": "Open local SVG vector files: checkerboard preview with fit / 100% / zoom controls and a source code view.",
+  "author": "Go Explorer",
+  "tags": ["查看器", "svg", "图片"],
+  "minAppVersion": "1.0.0-beta.2",
+  "main": "main.js",
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19L12 5l7 14z\"/><circle cx=\"12\" cy=\"5\" r=\"1.5\"/><circle cx=\"5\" cy=\"19\" r=\"1.5\"/><circle cx=\"19\" cy=\"19\" r=\"1.5\"/></svg>",
+  "permissions": ["toolbar", "notifications", "clipboard"]
+}

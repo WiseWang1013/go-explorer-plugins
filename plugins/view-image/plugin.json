@@ -1,0 +1,14 @@
+{
+  "id": "view-image",
+  "name": "图片查看器",
+  "nameEn": "Image viewer",
+  "version": "1.0.0",
+  "description": "打开本地图片（PNG / JPG / GIF / WebP / BMP / ICO / AVIF），棋盘格背景展示透明通道，支持适应窗口、100% 与缩放，并显示尺寸和文件大小。",
+  "descriptionEn": "Open local images (PNG, JPG, GIF, WebP, BMP, ICO, AVIF) on a checkerboard backdrop with fit / 100% / zoom and dimensions info.",
+  "author": "Go Explorer",
+  "tags": ["查看器", "图片", "image"],
+  "minAppVersion": "1.0.0-beta.2",
+  "main": "main.js",
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"8.5\" cy=\"10\" r=\"1.5\"/><path d=\"M21 16l-5-5-6 6-2-2-5 5\"/></svg>",
+  "permissions": ["toolbar", "notifications"]
+}

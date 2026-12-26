@@ -1,0 +1,14 @@
+{
+  "id": "view-text",
+  "name": "文本 / 代码查看器",
+  "nameEn": "Text & code viewer",
+  "version": "1.0.0",
+  "description": "打开本地文本、配置与代码文件（TXT / LOG / INI / XML / YAML / CSV / JS / TS / CSS / PY / GO / C / JAVA 等），带行号、自动换行、字号调节与一键复制。",
+  "descriptionEn": "Open local text, config and code files (TXT, LOG, INI, XML, YAML, CSV, JS, TS, CSS, PY, GO, C, JAVA…) with line numbers, wrapping, font size and copy.",
+  "author": "Go Explorer",
+  "tags": ["查看器", "文本", "代码"],
+  "minAppVersion": "1.0.0-beta.2",
+  "main": "main.js",
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h14v16H5z\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>",
+  "permissions": ["toolbar", "notifications", "clipboard"]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "view-markdown",
+  "name": "Markdown 阅读器",
+  "nameEn": "Markdown reader",
+  "version": "1.0.0",
+  "description": "打开本地 Markdown 文件（.md / .markdown），按排版渲染标题、列表、代码块、引用、表格与链接，可随时切换到源码视图。",
+  "descriptionEn": "Open local Markdown files (.md / .markdown) with rendered headings, lists, code blocks, quotes, tables and links; source view is one click away.",
+  "author": "Go Explorer",
+  "tags": ["查看器", "markdown", "文档"],
+  "minAppVersion": "1.0.0-beta.2",
+  "main": "main.js",
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><path d=\"M6 15V9l3 3 3-3v6M16 9v6M14 13l2 2 2-2\"/></svg>",
+  "permissions": ["toolbar", "notifications", "clipboard"]
+}

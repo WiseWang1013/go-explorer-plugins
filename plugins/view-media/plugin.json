@@ -1,0 +1,14 @@
+{
+  "id": "view-media",
+  "name": "音视频播放器",
+  "nameEn": "Media player",
+  "version": "1.0.0",
+  "description": "在浏览器内播放本地音频与视频文件（MP3 / WAV / FLAC / OGG / M4A / MP4 / WebM / MOV / MKV 等），支持进度条、音量与循环播放。",
+  "descriptionEn": "Play local audio and video files inside the browser (MP3, WAV, FLAC, OGG, M4A, MP4, WebM, MOV, MKV…) with seek, volume and loop.",
+  "author": "Go Explorer",
+  "tags": ["查看器", "播放器", "音视频"],
+  "minAppVersion": "1.0.0-beta.2",
+  "main": "main.js",
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10 8.5l6 3.5-6 3.5z\"/></svg>",
+  "permissions": ["toolbar", "notifications"]
+}

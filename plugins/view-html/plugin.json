@@ -1,0 +1,25 @@
+{
+  "id": "view-html",
+  "name": "HTML 文件查看器",
+  "nameEn": "HTML file viewer",
+  "version": "1.0.0",
+  "description": "打开本地 HTML 文件：在浏览器内直接预览渲染效果，可一键切换源码，并可按需允许或禁用页面脚本。",
+  "descriptionEn": "Open local HTML files: preview the rendered page inside the browser, toggle source view, and allow or block page scripts.",
+  "author": "Go Explorer",
+  "tags": ["查看器", "html", "开发"],
+  "minAppVersion": "1.0.0-beta.2",
+  "main": "main.js",
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"8 6 3 12 8 18\"/><polyline points=\"16 6 21 12 16 18\"/><line x1=\"13.5\" y1=\"5\" x2=\"10.5\" y2=\"19\"/></svg>",
+  "permissions": ["toolbar", "notifications", "clipboard", "settings"],
+  "settings": [
+    {
+      "key": "allowScripts",
+      "label": "默认允许执行 HTML 中的脚本",
+      "labelEn": "Allow scripts in HTML by default",
+      "type": "boolean",
+      "default": false,
+      "hint": "关闭时在沙箱中预览（脚本不会运行），更安全；打开后本地 HTML 的交互脚本会生效",
+      "hintEn": "Off: preview in a sandbox without scripts. On: let scripts inside the HTML run."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "view-json",
+  "name": "JSON 查看器",
+  "nameEn": "JSON viewer",
+  "version": "1.0.0",
+  "description": "打开本地 JSON 文件：自动格式化缩进并语法高亮，可一键切换单行压缩视图、复制内容；解析失败时给出错误信息。",
+  "descriptionEn": "Open local JSON files with pretty-printing and syntax highlights, toggle compact one-line view, copy, and see parse errors clearly.",
+  "author": "Go Explorer",
+  "tags": ["查看器", "json", "开发"],
+  "minAppVersion": "1.0.0-beta.2",
+  "main": "main.js",
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4H6a2 2 0 00-2 2v3a2 2 0 01-2 2 2 2 0 012 2v3a2 2 0 002 2h2M16 4h2a2 2 0 012 2v3a2 2 0 002 2 2 2 0 00-2 2v3a2 2 0 01-2 2h-2\"/></svg>",
+  "permissions": ["toolbar", "notifications", "clipboard"]
+}

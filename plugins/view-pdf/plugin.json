@@ -1,0 +1,14 @@
+{
+  "id": "view-pdf",
+  "name": "PDF 阅读器",
+  "nameEn": "PDF viewer",
+  "version": "1.0.0",
+  "description": "在浏览器内直接阅读本地 PDF 文档，使用内置 PDF 引擎渲染，支持翻页、缩放与目录检索，文件不会上传到网络。",
+  "descriptionEn": "Read local PDF documents right inside the browser with the built-in PDF engine: paging, zoom, search; nothing is uploaded.",
+  "author": "Go Explorer",
+  "tags": ["查看器", "pdf", "阅读"],
+  "minAppVersion": "1.0.0-beta.2",
+  "main": "main.js",
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2h8l4 4v16H6z\"/><path d=\"M14 2v4h4\"/><path d=\"M9 13h6M9 17h4\"/></svg>",
+  "permissions": ["toolbar", "notifications"]
+}

@@ -59,7 +59,7 @@ go-explorer-plugins/
 | `minAppVersion` | 否 | 最低浏览器版本，默认 `1.0.0` |
 | `main` | 否 | 入口脚本，默认 `main.js` |
 | `icon` | 否 | 内联 SVG 字符串（`<svg viewBox="0 0 24 24">…`，描边风格、`currentColor`，≤ 4000 字符）；不允许 `<script>` 与 `on*` 事件 |
-| `permissions` | 否 | 能力声明：`toolbar`、`tabs`、`clipboard`、`page-style`、`notifications`、`settings` |
+| `permissions` | 否 | 能力声明：`toolbar`、`tabs`、`clipboard`、`page-style`、`notifications`、`settings`、`viewer` |
 | `settings` | 否 | 设置项数组，浏览器设置页会自动生成表单（见 §5） |
 
 ## 4. 入口脚本 `main.js` 与运行时 API
@@ -101,7 +101,36 @@ api.styles.setPageCSS(css) → void      向所有网页标签注入 CSS（传�
 api.settings.get()        → Promise<object>          读取当前插件的全部设置值
 api.settings.set(patch)   → Promise<object>          合并写入设置（会触发 onChange）
 api.settings.onChange(fn) → unsubscribe              设置变化回调 fn(settings, key, changed)
+
+api.viewer.pickFile(opts) → Promise<object>         弹出系统文件选择框并读取本地文件（查看类插件用）
+//   opts: { title?, label?, extensions: ['html','htm'], maxBytes? }  maxBytes 上限 256MB（默认 32MB）
+//   返回: { canceled: true } 或 { ok: true, name, ext, size, mime, dataUrl, text? }
+//   dataUrl 为 data:<mime>;base64,…（图片/PDF/音视频/预览用）；文本类会附带 text（UTF-8 源码）
+//   或 { ok: false, error }（文件过大 / 读取失败）
+//   注意：这是浏览器主进程读取本地文件的能力，仅限用户在系统对话框里主动选择的单个文件。
+
+api.viewer.open(opts)     → 句柄 | null             打开「插件查看器」覆盖层（覆盖工具栏以下的网页区域）
+//   opts: { title, subtitle?, icon?, onClose? }
+//   返回句柄：{
+//     root,                // HTMLElement：查看器内容区容器，插件在此构建自己的界面
+//     setTitle(text), setSubtitle(text), setIcon(svg),
+//     close(),             // 关闭查看器（会触发 onClose）
+//     isOpen(),            // 当前是否仍打开（已被其它插件/面板顶掉时为 false）
+//   }
 ```
+
+### 查看类插件（`api.viewer`）约定
+
+- 查看器由浏览器提供统一外壳（标题栏：图标 + 标题 + 副标题 + 关闭按钮，`Esc` 也可关闭），打开时自动隐藏网页视图并关闭设置/下载/收藏面板；切换标签页、地址栏导航时也会自动关闭。
+- 插件只操作句柄的 `root` 容器，不要修改浏览器其它 DOM；`root` 会铺满剩余区域（纵向 flex 容器）。
+- 可直接复用浏览器内置的 `pv-*` 样式类，做到与浏览器界面风格统一（浅色/深色主题自动适配）：
+  - `pv-bar`（工具栏行）、`pv-btn`（按钮，加 `on` 表示激活）、`pv-info`（右侧灰色说明文字）
+  - `pv-body`（可滚动内容区，加 `center` 可垂直水平居中）、`pv-pane`（铺满的 iframe）、
+    `pv-pre`（等宽源码区，加 `nowrap` 不换行）、`pv-msg`（居中提示，可含 `<b>` 标题）、`pv-checker`（透明棋盘格背景）
+  - 文本行号：`pv-line` / `pv-ln` / `pv-txt`；JSON 高亮：`pv-tk-key / pv-tk-str / pv-tk-num / pv-tk-lit / pv-tk-null`
+- 预览不可信的 HTML / Markdown 时请用 `<iframe sandbox>`（默认不给 `allow-scripts`）；SVG 用 `<img>` 展示可避免脚本执行。
+- 本地文件内容不经过网络；`blob:` 地址请在 `onClose` 中 `URL.revokeObjectURL` 释放。
+- 入口脚本建议用 IIFE 包裹，避免多个插件之间的全局变量冲突。
 
 ### 权限声明
 
@@ -149,6 +178,14 @@ git add -A && git commit -m "plugin: my-plugin v1.0.0" && git push origin main &
 |---|---|---|
 | `copy-link-md` | 工具栏按钮一键复制当前页为 `[标题](链接)`，可选 Markdown / 纯文本 / HTML 格式 | `toolbar`、`tabs`、`clipboard`、`notifications`、`settings` |
 | `page-dark` | 网页深色模式：注入 CSS 反色，可调强度、保护图片视频原色 | `toolbar`、`styles.setPageCSS`、`settings` |
+| `view-html` | HTML 文件查看器：预览 / 源码、脚本开关、复制源码 | `viewer`、`toolbar`、`settings` |
+| `view-pdf` | PDF 阅读器：内置 PDF 引擎阅读本地 PDF | `viewer`、`toolbar` |
+| `view-svg` | SVG 查看器：棋盘格预览、适应窗口 / 100% / 缩放、源码 | `viewer`、`toolbar`、`clipboard` |
+| `view-image` | 图片查看器：PNG/JPG/GIF/WebP/BMP/ICO/AVIF，缩放与尺寸信息 | `viewer`、`toolbar` |
+| `view-markdown` | Markdown 阅读器：轻量渲染（标题/列表/代码块/表格/链接）+ 源码 | `viewer`、`toolbar`、`clipboard` |
+| `view-json` | JSON 查看器：格式化 / 单行、语法高亮、解析错误提示 | `viewer`、`toolbar`、`clipboard` |
+| `view-text` | 文本 / 代码查看器：行号、自动换行、字号、复制 | `viewer`、`toolbar`、`clipboard` |
+| `view-media` | 音视频播放器：本地音频/视频、循环播放、时长显示 | `viewer`、`toolbar` |
 | `template` | 最小模板：一个按钮 + 一个文本设置 | 入门 |
 
 ## 8. 安全与审核约定

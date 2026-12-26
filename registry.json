@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-26",
   "plugins": [
     {
       "id": "copy-link-md",
@@ -39,6 +39,158 @@
       "size": 1883,
       "sha256": "b8600123deaeebc34ae00c0563e891ede9ccca7de834ba368a05d409dbab76bd",
       "minAppVersion": "1.0.0"
+    },
+    {
+      "id": "view-html",
+      "name": "HTML 文件查看器",
+      "nameEn": "HTML file viewer",
+      "version": "1.0.0",
+      "description": "打开本地 HTML 文件：在浏览器内直接预览渲染效果，可一键切换源码，并可按需允许或禁用页面脚本。",
+      "descriptionEn": "Open local HTML files: preview the rendered page inside the browser, toggle source view, and allow or block page scripts.",
+      "author": "Go Explorer",
+      "tags": [
+        "查看器",
+        "html",
+        "开发"
+      ],
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"8 6 3 12 8 18\"/><polyline points=\"16 6 21 12 16 18\"/><line x1=\"13.5\" y1=\"5\" x2=\"10.5\" y2=\"19\"/></svg>",
+      "file": "dist/view-html-1.0.0.zip",
+      "size": 2593,
+      "sha256": "32c9e674caeb6c761c9dbcf0abaf0f96ca523730d8218f8edf116c77420ad316",
+      "minAppVersion": "1.0.0-beta.2"
+    },
+    {
+      "id": "view-image",
+      "name": "图片查看器",
+      "nameEn": "Image viewer",
+      "version": "1.0.0",
+      "description": "打开本地图片（PNG / JPG / GIF / WebP / BMP / ICO / AVIF），棋盘格背景展示透明通道，支持适应窗口、100% 与缩放，并显示尺寸和文件大小。",
+      "descriptionEn": "Open local images (PNG, JPG, GIF, WebP, BMP, ICO, AVIF) on a checkerboard backdrop with fit / 100% / zoom and dimensions info.",
+      "author": "Go Explorer",
+      "tags": [
+        "查看器",
+        "图片",
+        "image"
+      ],
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"8.5\" cy=\"10\" r=\"1.5\"/><path d=\"M21 16l-5-5-6 6-2-2-5 5\"/></svg>",
+      "file": "dist/view-image-1.0.0.zip",
+      "size": 2563,
+      "sha256": "d9b5bd88d046e75c0bbc231417fa47aed1c20679a75cc2f43b096dfbd3961944",
+      "minAppVersion": "1.0.0-beta.2"
+    },
+    {
+      "id": "view-json",
+      "name": "JSON 查看器",
+      "nameEn": "JSON viewer",
+      "version": "1.0.0",
+      "description": "打开本地 JSON 文件：自动格式化缩进并语法高亮，可一键切换单行压缩视图、复制内容；解析失败时给出错误信息。",
+      "descriptionEn": "Open local JSON files with pretty-printing and syntax highlights, toggle compact one-line view, copy, and see parse errors clearly.",
+      "author": "Go Explorer",
+      "tags": [
+        "查看器",
+        "json",
+        "开发"
+      ],
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4H6a2 2 0 00-2 2v3a2 2 0 01-2 2 2 2 0 012 2v3a2 2 0 002 2h2M16 4h2a2 2 0 012 2v3a2 2 0 002 2 2 2 0 00-2 2v3a2 2 0 01-2 2h-2\"/></svg>",
+      "file": "dist/view-json-1.0.0.zip",
+      "size": 2686,
+      "sha256": "ce423164ee0e9947aa1eb56fe6867e174e330142778692283daa444da408c542",
+      "minAppVersion": "1.0.0-beta.2"
+    },
+    {
+      "id": "view-markdown",
+      "name": "Markdown 阅读器",
+      "nameEn": "Markdown reader",
+      "version": "1.0.0",
+      "description": "打开本地 Markdown 文件（.md / .markdown），按排版渲染标题、列表、代码块、引用、表格与链接，可随时切换到源码视图。",
+      "descriptionEn": "Open local Markdown files (.md / .markdown) with rendered headings, lists, code blocks, quotes, tables and links; source view is one click away.",
+      "author": "Go Explorer",
+      "tags": [
+        "查看器",
+        "markdown",
+        "文档"
+      ],
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><path d=\"M6 15V9l3 3 3-3v6M16 9v6M14 13l2 2 2-2\"/></svg>",
+      "file": "dist/view-markdown-1.0.0.zip",
+      "size": 4168,
+      "sha256": "e1abcbbb11e0babbaf2bcd09aad493aa7fb2c9caf043b8760f7c1f68b746f962",
+      "minAppVersion": "1.0.0-beta.2"
+    },
+    {
+      "id": "view-media",
+      "name": "音视频播放器",
+      "nameEn": "Media player",
+      "version": "1.0.0",
+      "description": "在浏览器内播放本地音频与视频文件（MP3 / WAV / FLAC / OGG / M4A / MP4 / WebM / MOV / MKV 等），支持进度条、音量与循环播放。",
+      "descriptionEn": "Play local audio and video files inside the browser (MP3, WAV, FLAC, OGG, M4A, MP4, WebM, MOV, MKV…) with seek, volume and loop.",
+      "author": "Go Explorer",
+      "tags": [
+        "查看器",
+        "播放器",
+        "音视频"
+      ],
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10 8.5l6 3.5-6 3.5z\"/></svg>",
+      "file": "dist/view-media-1.0.0.zip",
+      "size": 2636,
+      "sha256": "49adfe13b0b237ebcdcdfe64435026e59dbd1009f62ba50a2ddf0a138a6de8b4",
+      "minAppVersion": "1.0.0-beta.2"
+    },
+    {
+      "id": "view-pdf",
+      "name": "PDF 阅读器",
+      "nameEn": "PDF viewer",
+      "version": "1.0.0",
+      "description": "在浏览器内直接阅读本地 PDF 文档，使用内置 PDF 引擎渲染，支持翻页、缩放与目录检索，文件不会上传到网络。",
+      "descriptionEn": "Read local PDF documents right inside the browser with the built-in PDF engine: paging, zoom, search; nothing is uploaded.",
+      "author": "Go Explorer",
+      "tags": [
+        "查看器",
+        "pdf",
+        "阅读"
+      ],
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2h8l4 4v16H6z\"/><path d=\"M14 2v4h4\"/><path d=\"M9 13h6M9 17h4\"/></svg>",
+      "file": "dist/view-pdf-1.0.0.zip",
+      "size": 1966,
+      "sha256": "3312f2e39a0e4aea94b801818173cc94db711cd010d91a1e98f81ef297144fe2",
+      "minAppVersion": "1.0.0-beta.2"
+    },
+    {
+      "id": "view-svg",
+      "name": "SVG 矢量图查看器",
+      "nameEn": "SVG viewer",
+      "version": "1.0.0",
+      "description": "打开本地 SVG 矢量图：棋盘格透明背景预览，支持适应窗口、100%、放大缩小，并可切换查看 SVG 源码。",
+      "descriptionEn": "Open local SVG vector files: checkerboard preview with fit / 100% / zoom controls and a source code view.",
+      "author": "Go Explorer",
+      "tags": [
+        "查看器",
+        "svg",
+        "图片"
+      ],
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19L12 5l7 14z\"/><circle cx=\"12\" cy=\"5\" r=\"1.5\"/><circle cx=\"5\" cy=\"19\" r=\"1.5\"/><circle cx=\"19\" cy=\"19\" r=\"1.5\"/></svg>",
+      "file": "dist/view-svg-1.0.0.zip",
+      "size": 2757,
+      "sha256": "cf380b6295c02237e0af5799258640ef91c998c060f48dd1c2a28d749a83e173",
+      "minAppVersion": "1.0.0-beta.2"
+    },
+    {
+      "id": "view-text",
+      "name": "文本 / 代码查看器",
+      "nameEn": "Text & code viewer",
+      "version": "1.0.0",
+      "description": "打开本地文本、配置与代码文件（TXT / LOG / INI / XML / YAML / CSV / JS / TS / CSS / PY / GO / C / JAVA 等），带行号、自动换行、字号调节与一键复制。",
+      "descriptionEn": "Open local text, config and code files (TXT, LOG, INI, XML, YAML, CSV, JS, TS, CSS, PY, GO, C, JAVA…) with line numbers, wrapping, font size and copy.",
+      "author": "Go Explorer",
+      "tags": [
+        "查看器",
+        "文本",
+        "代码"
+      ],
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h14v16H5z\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>",
+      "file": "dist/view-text-1.0.0.zip",
+      "size": 2456,
+      "sha256": "754910ba478ef809f165052980f7fd93c7632b341a1d72d3e808e3a4b66cdd06",
+      "minAppVersion": "1.0.0-beta.2"
     }
   ]
 }
